@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منصة إدارة العيادات</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <h1>🏥 منصة إدارة العيادات</h1>
+  <p class="sub">مواعيد · طابور انتظار عادل · فوترة · مخزون · تذكيرات · تحليلات</p>
+  <form id="login-form">
+    <input id="username" placeholder="اسم المستخدم" autocomplete="username">
+    <input id="password" type="password" placeholder="كلمة المرور" autocomplete="current-password">
+    <button type="submit">تسجيل الدخول</button>
+    <span id="login-state"></span>
+  </form>
+</header>
+<nav>
+  <button data-view="dashboard" class="active">لوحة المتابعة</button>
+  <button data-view="queue">طابور الانتظار</button>
+  <button data-view="appointments">مواعيد اليوم</button>
+  <button data-view="inventory">المخزون</button>
+</nav>
+<main>
+  <section id="view-dashboard" class="view">
+    <div class="cards" id="stat-cards"></div>
+    <h2>استغلال الأطباء اليوم</h2>
+    <div id="doctor-bars"></div>
+  </section>
+  <section id="view-queue" class="view hidden">
+    <label>الطبيب
+      <select id="queue-doctor"></select>
+    </label>
+    <button id="call-next">نداء التالي ⏭</button>
+    <div id="queue-list"></div>
+    <p class="note">قاعدة العدالة: أي مريض عادي انتظر ٤٥ دقيقة أو أكثر يُقدَّم تلقائيًا حتى لا ينتظر أحد إلى ما لا نهاية.</p>
+  </section>
+  <section id="view-appointments" class="view hidden">
+    <div id="appointment-list"></div>
+  </section>
+  <section id="view-inventory" class="view hidden">
+    <div id="inventory-list"></div>
+  </section>
+</main>
+<footer>بيانات تجريبية للعرض فقط — ليست بيانات مرضى حقيقية.</footer>
+<script src="/app.js"></script>
+</body>
+</html>

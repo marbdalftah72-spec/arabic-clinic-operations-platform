@@ -1,0 +1,27 @@
+🏥 I built a complete multi-clinic operations platform — in Arabic, right-to-left, from scratch.
+
+Not a booking form. Not a landing page. The whole operational core a group of clinics actually runs on:
+
+📅 Appointments that cannot double-book — I check conflicts for the doctor AND the room, enforce each doctor's working hours and slot length, and handle cancel / reschedule / no-show as a real lifecycle.
+
+⏳ A waiting-room queue with a fairness rule — urgent cases first, patients who need assistance next, then normal tickets. But any normal ticket waiting 45+ minutes is promoted automatically, so a steady stream of priorities can never push one patient to infinity. And the wait estimate I show is honest: people ahead × the measured average visit length from completed visits. Never a made-up number.
+
+🧾 Billing that adds up — invoices with line items, discount and tax, partial payments, outstanding balances per patient, void rules that refuse to void a paid invoice, and Arabic receipts with Eastern Arabic numerals.
+
+📦 Inventory that cannot go negative — every stock move is recorded, low-stock and expiry alerts are computed from the data, and consuming more than exists is rejected in code, not by convention.
+
+🔔 Follow-up reminders with Arabic templates, 📊 analytics computed from the platform's own records (doctor utilization, no-show rate, revenue by clinic, wait statistics by priority), and 🔐 role-based access for five roles — admin, doctor, reception, accountant, nurse — with PBKDF2 password hashing and expiring sessions. Every booking, queue event, payment, and stock change lands in an audit log.
+
+The numbers, measured from the code itself:
+• 1,800 lines of code and tests
+• 58 automated tests, all passing, against real SQLite — no mocks of the domain logic
+• 14 database tables, 16 JSON API endpoints
+• 0 external dependencies — Python standard library + HTML/CSS/JS
+
+I also kept the scope honest: this is the operations core, not a certified medical records system. No e-prescribing, no insurance claims, reminders queued in-app rather than sent over SMS. Those are the next layers — and the core they would sit on is built and tested.
+
+Demo data in the screenshots is labelled as demo. The engineering is real.
+
+If you run a clinic, a salon, or any appointment-driven business in Arabic and your queue, billing, and follow-ups still live in notebooks and spreadsheets — this is the kind of system I build. Message me.
+
+#Python #ArabicRTL #HealthTech #ClinicManagement #SoftwareEngineering #BuildInPublic
